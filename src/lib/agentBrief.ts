@@ -83,7 +83,7 @@ export const briefSections: BriefSection[] = [
       label: project.title,
       meta: `${project.status} · ${project.stack.join(" · ")}`,
       body: project.thesis,
-      bullets: [project.proofDesc],
+      bullets: [project.hook, project.proofDesc],
       links: [
         { label: "Case study", href: abs(caseStudyPath(project.slug)) },
         ...project.links.map((link) => ({ label: link.label, href: link.href })),

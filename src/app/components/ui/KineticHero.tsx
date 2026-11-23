@@ -45,9 +45,9 @@ function Cycler() {
 }
 
 const NOW = [
-  { n: "01", t: "LFX’26 mentee", d: "Hyperledger Cello" },
+  { n: "01", t: "Agriculture SLM", d: "AIISC · Pre-training" },
   { n: "02", t: "Neurosymbolic SLMs", d: "Pre-train + RL" },
-  { n: "03", t: "Agri-language model", d: "Knowledge graphs" },
+  { n: "03", t: "LFX’26 mentee", d: "Hyperledger Cello" },
 ];
 
 // Theme-aware Grainient palette — paper tones per mode so text contrast holds.
@@ -247,12 +247,12 @@ export function KineticHero({ ready = true }: { ready?: boolean }) {
             </motion.p>
 
             <motion.div className="hero-accolade" variants={rise}>
-              <p className="hero-accolade-body">
+              <a href="https://openreview.net/forum?id=mSc2Zx13f6" target="_blank" rel="noopener noreferrer" className="hero-accolade-body">
                 <span className="hero-accolade-title">Navigate, Don’t Generate</span>
                 <span className="hero-accolade-meta">
-                  First author · NeurIPS 2026, AI4Good Workshop
+                  Preprint · First author · NeurIPS 2026, AI4Good Workshop
                 </span>
-              </p>
+              </a>
             </motion.div>
 
             <motion.div className="hero-actions" variants={rise}>

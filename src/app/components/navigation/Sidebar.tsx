@@ -7,8 +7,8 @@ import { MOTION } from "@/lib/motion";
 
 const navItems = [
   { id: "about", label: "Background" },
-  { id: "experience", label: "Experience" },
   { id: "research", label: "Research" },
+  { id: "experience", label: "Experience" },
   { id: "writing", label: "Writing & Talks" },
   { id: "projects", label: "Selected work" },
   { id: "contact", label: "Contact" },

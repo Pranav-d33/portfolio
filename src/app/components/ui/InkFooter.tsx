@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { scrollToTop, scrollToSection } from "@/lib/scroll";
 
 const navLinks = [
@@ -22,15 +23,18 @@ const socialLinks = [
 
 export function InkFooter() {
   const reduced = useReducedMotion();
+  // Watch the wrapper, not the name: the name starts translated out of its
+  // clipped box, and a fully clipped target never reports as in view.
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+  const wordmarkSeen = useInView(wordmarkRef, { once: true, margin: "0px 0px -80px 0px" });
 
   return (
     <footer className="ink-footer relative overflow-hidden lg:ml-[280px]">
       {/* Giant wordmark */}
-      <div className="px-6 md:px-16 lg:px-24 pt-20 md:pt-28 overflow-hidden border-b border-white/10">
+      <div ref={wordmarkRef} className="px-6 md:px-16 lg:px-24 pt-20 md:pt-28 overflow-hidden border-b border-white/10">
         <motion.div
           initial={reduced ? false : { y: 80, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+          animate={wordmarkSeen ? { y: 0, opacity: 1 } : undefined}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
           className="font-degular italic leading-[0.95] tracking-[-0.02em] select-none"
         >

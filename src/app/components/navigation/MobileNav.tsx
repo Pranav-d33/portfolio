@@ -7,8 +7,8 @@ import { Moon, Sun, Terminal } from "lucide-react";
 
 const navItems = [
   { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
   { id: "research", label: "Research" },
+  { id: "experience", label: "Experience" },
   { id: "writing", label: "Writing" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },

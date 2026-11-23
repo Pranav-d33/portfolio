@@ -113,7 +113,7 @@ export default function HomeClient({ mainRef, introComplete = true }: HomeClient
         {/* ═══ CHAPTER 01 ═══ BACKGROUND ═══ */}
         <section id="about" className="section about-section relative">
           <SectionHeading
-            title="Everything I build started as a *question* I couldn't leave alone."
+            title="I stopped being impressed by models when I learned how to *build one.*"
             className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24"
           />
           <div className="relative w-full mt-12 max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
@@ -153,7 +153,7 @@ export default function HomeClient({ mainRef, introComplete = true }: HomeClient
                   <RevealOnScroll direction="bottom">
                     <div className="lg:flex lg:flex-col lg:min-h-[340px]">
                       <p className="text-body text-ink-soft leading-body measure mb-4 lg:mb-0">
-                        Everything started with a question I couldn&apos;t put down. I didn&apos;t pick a field so much as a habit — follow a question until it turns into something you can build, test, and hand to someone else. Some questions became models; some became tools; a few became stories worth telling.
+                        I build small language models. Lately I&apos;ve been taking them apart, looking for the pieces that change an answer.
                       </p>
                       <div className="hidden lg:block flex-1" />
                       <p className="text-body text-ink-soft leading-body measure">
@@ -190,21 +190,21 @@ export default function HomeClient({ mainRef, introComplete = true }: HomeClient
           </div>
         </section>
 
-        {/* ═══ CHAPTER 02 ═══ EXPERIENCE ═══ */}
-        <section id="experience" className="section experience-section relative bg-paper-deep/40 dark:bg-white/[0.02]">
-          <div className="experience-inner max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
-            <SectionHeading
-              title="Every role is a different *vantage* on the same question."
-            />
-            <ExperienceTrack entries={experienceEntries} />
+        {/* ═══ CHAPTER 02 ═══ RESEARCH ═══ */}
+        <section id="research" className="section research-section relative bg-paper-deep/40 dark:bg-white/[0.02]">
+          <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
+            <SectionHeading title="Fluent isn't the same as right, so I gave the model a *map.*" />
+            <ResearchProfile />
           </div>
         </section>
 
-        {/* ═══ CHAPTER 03 ═══ RESEARCH ═══ */}
-        <section id="research" className="section research-section">
-          <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
-            <SectionHeading title="Where the rabbit holes go *deepest.*" />
-            <ResearchProfile />
+        {/* ═══ CHAPTER 03 ═══ EXPERIENCE ═══ */}
+        <section id="experience" className="section experience-section relative">
+          <div className="experience-inner max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
+            <SectionHeading
+              title="Then I took it out of the paper and into *real systems.*"
+            />
+            <ExperienceTrack entries={experienceEntries} />
           </div>
         </section>
 
@@ -212,7 +212,7 @@ export default function HomeClient({ mainRef, introComplete = true }: HomeClient
         <section id="writing" className="section relative bg-paper-deep/40 dark:bg-white/[0.02]">
           <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
             <SectionHeading
-              title="Thinking *out loud* — same act as building, different medium."
+              title="You don't understand it until you can *teach it.*"
             />
             <WritingAndTalks />
           </div>
@@ -225,12 +225,12 @@ export default function HomeClient({ mainRef, introComplete = true }: HomeClient
         <section id="contact" className="section contact-section bg-paper-deep/40 dark:bg-white/[0.02]">
           <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
             <SectionHeading
-              title="If any of this resonated, *let's talk.*"
+              title="Cold emails *work.*"
             />
             <TextReveal
               as="p"
               className="contact-intro"
-              text="Currently interested in AI research internships, open-source collaborations, and systems engineering opportunities. Cold emails work."
+              text="Right now I'm an inference engineering intern, and on weekends I'm poking at model internals. Write to me about research, open source, or anything in this page you think I got wrong."
               delay={0.1}
             />
 

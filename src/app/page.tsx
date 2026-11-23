@@ -7,10 +7,12 @@ const BASE_URL = baseUrl;
 export const metadata: Metadata = {
   title: "Pranav Dhiran — AI Engineer & Researcher",
   description:
-    "I build AI systems that work — from transformer pre-training and RL fine-tuning to shipping multi-agent pipelines and LLM-controlled hardware. ECE + AI.",
+    "Small language models, model architecture, and neuro-symbolic AI. Research and engineering by Pranav Dhiran.",
   keywords: [
     "AI Engineer",
-    "Machine Learning",
+    "Small Language Models",
+    "Mechanistic Interpretability",
+    "Neuro-symbolic AI",
     "LLM",
     "Transformer",
     "Multi-Agent Systems",
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pranav Dhiran — AI Engineer & Researcher",
     description:
-      "I build AI systems that work — from transformer pre-training and RL fine-tuning to shipping multi-agent pipelines and LLM-controlled hardware.",
+      "Small language models, model architecture, and neuro-symbolic AI. Research and engineering by Pranav Dhiran.",
     url: "/",
     type: "website",
     images: [
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Pranav Dhiran — AI Engineer & Researcher",
     description:
-      "I build AI systems that work — from transformer pre-training and RL fine-tuning to shipping multi-agent pipelines and LLM-controlled hardware.",
+      "Small language models, model architecture, and neuro-symbolic AI. Research and engineering by Pranav Dhiran.",
     images: ["/portfolio_image.jpeg"],
     creator: "@Prannav_ai",
   },
@@ -72,7 +74,7 @@ const personSchema = {
   image: `${BASE_URL}/portfolio_image.jpeg`,
   jobTitle: "AI Engineer & Researcher",
   description:
-    "I build AI systems — from transformer pre-training to multi-agent pipelines to LLM-controlled hardware.",
+    "AI research and engineering focused on small language models, model architecture, and neuro-symbolic AI.",
   email: "dhiranpranav72@gmail.com",
   sameAs: [
     "https://github.com/Pranav-d33",
@@ -80,7 +82,9 @@ const personSchema = {
     "https://x.com/Prannav_ai",
   ],
   knowsAbout: [
-    "Large Language Models",
+    "Small Language Models",
+    "Mechanistic Interpretability",
+    "Neuro-symbolic AI",
     "Transformer Pre-training",
     "LoRA Fine-tuning",
     "Multi-Agent Systems",

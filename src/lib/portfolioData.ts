@@ -101,14 +101,14 @@ export const speakingSeries = {
   cohort: "PRAMANA Cohort 1",
   year: "2026",
   blurb:
-    "Two lecture sessions taught to the PRAMANA cohort — building GPT-2 from first principles, then what changed and what it cost.",
+    "Two sessions on GPT-2 and the decisions behind modern language models.",
 };
 
 export const essays: Essay[] = [
   {
     id: "why-pre-train",
     title: "Why pre-train, not fine-tune?",
-    dek: "Fine-tuning patches behaviour. Pre-training shapes belief. One is a fix; the other is a foundation.",
+    dek: "Why start with pre-training?",
     venue: "Substack · Ashborn",
     date: "2025",
     href: "https://ashborn2.substack.com/p/why-pre-train-not-fine-tune?r=5s307l",
@@ -118,7 +118,7 @@ export const essays: Essay[] = [
   {
     id: "how-do-you-design-a-custom-slm",
     title: "How Do You Design a Custom SLM?",
-    dek: "From Qwen3-0.6B to a 133M agricultural language model — not shrinking, but reallocating the parameter budget where it counts.",
+    dek: "Allocating the parameter budget for a 133M agricultural model.",
     venue: "Substack · Ashborn",
     date: "Aug 2026",
     href: "https://ashborn2.substack.com/p/how-do-you-design-a-custom-slm?r=5s307l",
@@ -131,7 +131,7 @@ export const talks: Talk[] = [
   {
     id: "gpt2-session",
     title: "Vanilla GPT-2 Architecture",
-    dek: "A lecture session on the GPT-2 architecture from first principles — how attention, positional encoding, and the decoder stack fit together before any fine-tuning enters the picture.",
+    dek: "Attention, positional encoding, and the decoder stack.",
     event: "IAIRO SLM++ Bootcamp · PRAMANA Cohort 1 · Session 02",
     session: "Session 02",
     date: "2026",
@@ -142,7 +142,7 @@ export const talks: Talk[] = [
   {
     id: "evolution-llm",
     title: "Evolution of LLM Design Decisions",
-    dek: "A compilation of frontier models case studies — Part 2, Session 05 of PRAMANA: SLM++ Lecture Series. Scaling laws, cost accounting, and how design decisions compound.",
+    dek: "Scaling laws, cost accounting, and architecture decisions.",
     event: "IAIRO SLM++ Bootcamp · PRAMANA Cohort 1 · Session 05",
     session: "Session 05",
     date: "2026",
@@ -424,7 +424,7 @@ export const profile = {
   location: "Nagpur, Maharashtra, India",
   email: "dhiranpranav72@gmail.com",
   summary:
-    "Engineer who ships end-to-end AI/ML systems: training and data pipelines, Python/Go backend services, and agentic infrastructure that runs in production. Owns the pre-training pipeline for a 140M-parameter domain SLM at AIISC (University of South Carolina) — 6.5 GB corpus processing, custom tokenizer, distributed training, automated evaluation harness. LFX '26 Mentee at Hyperledger Cello building the Django/DRF backend, REST/SSE streaming APIs, and an LLM tool-calling agent. Open-source contributor to CNCF's Meshery/MeshKit (Go + React) and author of a published PyPI MCP server.",
+    "AI engineer and researcher working on small language models. At AIISC, owns the pre-training pipeline for a 140M-parameter agriculture model and built India-Agri-KG, an unpublished knowledge graph with source-traceable facts. Currently exploring mechanistic interpretability in SLMs and neuro-symbolic AI. An LFX mentee at Hyperledger Cello, building an AI operations copilot for Fabric.",
   seeking: "An internship building production ML/LLM systems.",
   education: {
     degree: "B.Tech — Electronics & Telecommunication Engineering (Minor in IT)",
@@ -475,16 +475,10 @@ export const skills: { label: string; items: string[] }[] = [
 ];
 
 export const researchInterests: string[] = [
-  "Small Language Models",
-  "Efficient AI",
-  "Natural Language Processing",
-  "Machine Learning",
-  "Model Architectures",
-  "Neurosymbolic AI",
-  "Knowledge Representation",
-  "Reasoning",
-  "Reinforcement Learning",
-  "Trustworthy AI",
+  "Mechanistic interpretability in SLMs",
+  "Neuro-symbolic AI",
+  "Model architecture",
+  "Efficient AI systems",
 ];
 
 export type Publication = {
@@ -540,7 +534,6 @@ export const awards: string[] = [
   "National Finalist — Smart India Hackathon 2024 & 2025",
   "International Finalist (Top 6) — UWA Hack 2026",
   "Speaker & Model Evaluator — IAIRO Pramana Bootcamp",
-  "Reviewer — Trustworthy AI for Good (AI4GOOD) Workshop, NeurIPS 2026",
 ];
 
 export const socialLinks: PortfolioLink[] = [

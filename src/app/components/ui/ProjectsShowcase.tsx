@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
@@ -148,16 +148,25 @@ function ProjectBlock({
 }
 
 export function ProjectsShowcase() {
+  const [showMore, setShowMore] = useState(false);
   return (
     <section id="projects" className="section projects-section">
       <SectionHeading
-        title="Rabbit holes that became *systems.*"
+        title="What I built *along the way.*"
         className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24"
       />
       <div className="projects-showcase max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
-        {projectCaseStudies.map((project, index) => (
+        {projectCaseStudies.slice(0, 3).map((project, index) => (
           <ProjectBlock key={project.slug} project={project} index={index} />
         ))}
+        <div id="more-projects" hidden={!showMore}>
+          {projectCaseStudies.slice(3).map((project, index) => (
+            <ProjectBlock key={project.slug} project={project} index={index + 3} />
+          ))}
+        </div>
+        <button type="button" className="project-link" aria-expanded={showMore} aria-controls="more-projects" onClick={() => setShowMore(!showMore)}>
+          {showMore ? "See less" : "See more"}
+        </button>
       </div>
     </section>
   );
