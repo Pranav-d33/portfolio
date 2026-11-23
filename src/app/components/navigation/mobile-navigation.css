@@ -1,0 +1,21 @@
+@media (max-width: 640px) {
+  .flip-card {
+    width: min(280px, calc(100vw - 3rem)) !important;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+}
+
+.mobile-dock-list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-soft) transparent;
+}
+
+.mobile-dock-list::-webkit-scrollbar {
+  height: 3px;
+}
+
+.mobile-dock-list::-webkit-scrollbar-thumb {
+  background: var(--color-ink-soft);
+  border-radius: 999px;
+}

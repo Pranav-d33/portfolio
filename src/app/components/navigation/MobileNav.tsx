@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { scrollToSection, scrollToTop } from "@/lib/scroll";
 import { useTheme } from "@/lib/useTheme";
 import { Moon, Sun, Terminal } from "lucide-react";
+import "./mobile-navigation.css";
 
 const navItems = [
   { id: "about", label: "About" },
@@ -94,7 +95,7 @@ export function MobileNav({
           )}
           <button
             onClick={toggleDark}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-transparent text-ink-soft hover:text-ink hover:border-ink-soft dark:border-white/20 dark:text-[#e5e7eb] dark:hover:bg-[#e5e7eb] dark:hover:text-[#1A1A1A] dark:hover:border-[#e5e7eb] transition-colors"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-rule bg-transparent text-ink-soft hover:text-ink hover:border-ink-soft dark:border-white/20 dark:text-[#e5e7eb] dark:hover:bg-[#e5e7eb] dark:hover:text-[#1A1A1A] dark:hover:border-[#e5e7eb] transition-colors"
             type="button"
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Light mode" : "Dark mode"}
@@ -112,11 +113,12 @@ export function MobileNav({
       >
         <div className="px-3 py-2 bg-background/70 border border-border-dim rounded-2xl shadow-[0_18px_50px_rgba(0,0,0,0.32)] backdrop-blur-xl overflow-hidden">
           <div className="absolute inset-y-0 right-0 w-12 pointer-events-none bg-gradient-to-l from-background/70 to-transparent" />
-          <ul className="flex flex-row flex-nowrap overflow-x-auto whitespace-nowrap justify-start gap-1 text-base font-blanco hide-scrollbar">
+          <ul className="mobile-dock-list flex flex-row flex-nowrap overflow-x-auto whitespace-nowrap justify-start gap-1 text-base font-blanco">
             {navItems.map((item) => (
               <li key={item.id}>
                 <button
                   onClick={() => scrollTo(item.id)}
+                  aria-current={activeSection === item.id ? "location" : undefined}
                   className={`whitespace-nowrap px-2.5 py-1.5 rounded-sm ${
                     activeSection === item.id
                       ? "bg-ebony-text/[0.04] dark:bg-white/[0.04] text-ebony-text"

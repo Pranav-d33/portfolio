@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { executeTool, ToolCall } from "./executeTools";
 
 export type Message = {
@@ -26,10 +26,12 @@ export function useChat() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
+  const sendingRef = useRef(false);
   const [toastMsg, setToastMsg] = useState("");
 
   const sendMessage = useCallback(async (text: string, options?: SendMessageOptions) => {
-    if (!text.trim() || isStreaming) return;
+    if (!text.trim() || sendingRef.current) return;
+    sendingRef.current = true;
 
     const userMessage: Message = { role: "user", content: text };
     const newMessages = [...messages, userMessage];
@@ -70,6 +72,7 @@ export function useChat() {
         return;
       }
 
+      if (!res.ok) throw new Error(`Chat request failed with status ${res.status}`);
       if (!res.body) throw new Error("No response body");
 
       const reader = res.body.getReader();
@@ -117,9 +120,10 @@ export function useChat() {
         return updated;
       });
     } finally {
+      sendingRef.current = false;
       setIsStreaming(false);
     }
-  }, [messages, isStreaming]);
+  }, [messages]);
 
   return { messages, setMessages, input, setInput, sendMessage, isStreaming, toastMsg, setToastMsg };
 }
