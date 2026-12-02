@@ -1,40 +1,21 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
-import { motion } from "framer-motion";
-import { RevealOnScroll } from "@/components/RevealOnScroll";
-import { MOTION } from "@/lib/motion";
+import React, { useState, useEffect, useRef } from "react";
+import { Reveal } from "@/components/Reveal";
 import { SystemPromptModal } from "./SystemPromptModal";
 import { AgentView } from "./AgentView";
 import { ChatWidget } from "./chatbot/ChatWidget";
 import { Sidebar } from "./navigation/Sidebar";
 import { MobileNav } from "./navigation/MobileNav";
-import { ScrollProgress } from "./navigation/ScrollProgress";
 import { UtilityDock } from "./navigation/UtilityDock";
 import { SectionHeading } from "./ui/SectionHeading";
 import { KineticHero } from "./ui/KineticHero";
 import { ExperienceTrack } from "./ui/ExperienceTrack";
 import { ProjectsShowcase } from "./ui/ProjectsShowcase";
 import { ResearchProfile } from "./ui/ResearchProfile";
-import { InterestBand } from "./ui/InterestBand";
 import { InkFooter } from "./ui/InkFooter";
 import { WritingAndTalks } from "./ui/WritingAndTalks";
-import { TextReveal } from "@/components/TextReveal";
 import { awards, experience, resumePath } from "@/lib/portfolioData";
-import { Parallax } from "@/components/Parallax";
-
-/** True where a real pointer exists — hover flips the card there, taps flip it. */
-function useCanHover() {
-  return useSyncExternalStore(
-    (callback) => {
-      const mq = window.matchMedia("(hover: hover)");
-      mq.addEventListener("change", callback);
-      return () => mq.removeEventListener("change", callback);
-    },
-    () => window.matchMedia("(hover: hover)").matches,
-    () => true
-  );
-}
 
 function useActiveSection() {
   const [active, setActive] = useState("about");
@@ -68,16 +49,13 @@ const experienceEntries = experience.map((role) => ({
 
 interface HomeClientProps {
   mainRef?: React.RefObject<HTMLElement | null>;
-  introComplete?: boolean;
 }
 
-export default function HomeClient({ mainRef, introComplete = true }: HomeClientProps) {
+export default function HomeClient({ mainRef }: HomeClientProps) {
   const activeSection = useActiveSection();
   const [isSystemPromptOpen, setIsSystemPromptOpen] = useState(false);
   const [isAgentViewOpen, setIsAgentViewOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const canHover = useCanHover();
-  const [flipped, setFlipped] = useState(false);
   const internalMainRef = useRef<HTMLElement>(null);
   const resolvedMainRef = mainRef ?? internalMainRef;
 
@@ -93,161 +71,110 @@ export default function HomeClient({ mainRef, introComplete = true }: HomeClient
 
   return (
     <>
-      <ScrollProgress />
       <Sidebar activeSection={activeSection} />
-      <MobileNav activeSection={activeSection} onOpenAgentView={() => setIsAgentViewOpen(true)} />
+      <MobileNav activeSection={activeSection} />
       <UtilityDock onOpenAgentView={() => setIsAgentViewOpen(true)} />
 
       <main
         ref={resolvedMainRef}
-        tabIndex={introComplete ? -1 : undefined}
-        className="min-h-screen w-full relative outline-none overflow-x-clip lg:pl-[280px]"
+        tabIndex={-1}
+        className="min-h-screen w-full relative outline-none overflow-x-clip lg:pl-[280px] pb-24 lg:pb-0"
       >
-        {/* ═══ CHAPTER 00 ═══ HERO ═══ */}
         <section className="hero-section">
-          <KineticHero ready={introComplete} />
+          <KineticHero />
         </section>
 
-        <InterestBand />
-
-        {/* ═══ CHAPTER 01 ═══ BACKGROUND ═══ */}
         <section id="about" className="section about-section relative">
-          <SectionHeading
-            title="I stopped being impressed by models when I learned how to *build one.*"
-            className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24"
-          />
-          <div className="relative w-full mt-12 max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
-            <div className="flex flex-col lg:flex-row gap-12 items-start justify-center w-full">
-              <RevealOnScroll direction="left" className="shrink-0 mx-auto lg:mx-0">
-                <Parallax className="mb-6 lg:mb-0" distance={-26}>
-                  <div
-                    className={`flip-card w-[340px] h-[340px] ${flipped ? "is-flipped" : ""}`}
-                    onClick={() => {
-                      if (!canHover) setFlipped((v) => !v);
-                    }}
-                  >
-                  <div className="flip-card-inner h-full">
-                    <div className="flip-card-front rounded-lg overflow-hidden border border-black/5 dark:border-white/10">
-                      <img
-                        src="/football.jpeg"
-                        alt="Playing football"
-                        className="w-full h-full object-contain"
-                        style={{ objectPosition: "right center", filter: "grayscale(85%)" }}
-                      />
-                    </div>
-                    <div className="flip-card-back rounded-lg overflow-hidden border border-black/5 dark:border-white/10">
-                      <img
-                        src="/anime_.jpeg"
-                        alt="Anime"
-                        className="w-full h-full object-contain"
-                        style={{ objectPosition: "right center", filter: "grayscale(85%)" }}
-                      />
-                    </div>
-                  </div>
-                  </div>
-                </Parallax>
-              </RevealOnScroll>
-
-              <div className="flex-1 w-full">
-                <div className="grid md:grid-cols-2 gap-12">
-                  <RevealOnScroll direction="bottom">
-                    <div className="lg:flex lg:flex-col lg:min-h-[340px]">
-                      <p className="text-body text-ink-soft leading-body measure mb-4 lg:mb-0">
-                        I build small language models. Lately I&apos;ve been taking them apart, looking for the pieces that change an answer.
-                      </p>
-                      <div className="hidden lg:block flex-1" />
-                      <p className="text-body text-ink-soft leading-body measure">
-                        Final-year B.Tech, Electronics &amp; Telecom at SGGSIE&amp;T Nanded.
-                      </p>
-                    </div>
-                  </RevealOnScroll>
-
-                  <RevealOnScroll direction="right">
-                    <h3 className="text-subheading text-ebony-text leading-subheading font-medium mb-16">
-                      Recognition
-                    </h3>
-                    <ul className="space-y-5 about-achievements">
-                      {awards.map((a, i) => (
-                        <motion.li
-                          key={a}
-                          className="text-body text-ink-soft leading-body pl-4 border-l-2 border-ebony-text"
-                          initial={{ opacity: 0, x: -20 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{
-                            ...MOTION.springEditorial,
-                            delay: i * MOTION.staggerStandard,
-                          }}
-                        >
-                          {a}
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </RevealOnScroll>
+          <Reveal className="max-w-[1200px] mx-auto px-5 md:px-16 lg:px-24">
+            <SectionHeading
+              label="Background"
+              intro="I stopped being impressed by models when I learned how to *build one.*"
+            />
+            <div className="mt-12 flex flex-col lg:flex-row gap-12 items-start w-full">
+              <div className="cine w-[340px] max-w-full aspect-square rounded-lg shrink-0 mx-auto lg:mx-0">
+                <img src="/football.jpeg" alt="Pranav playing football" className="w-full h-full object-cover" />
+              </div>
+              <div className="flex-1 w-full grid md:grid-cols-2 gap-12">
+                <div>
+                  <p className="text-body text-ink-soft leading-body measure mb-4">
+                    Everything started with a question I couldn&apos;t put down. I didn&apos;t pick a field so much as a habit — follow a question until it turns into something you can build, test, and hand to someone else. Some questions became models; some became tools; a few became stories worth telling.
+                  </p>
+                  <p className="text-body text-ink-soft leading-body measure mb-4">
+                    Final-year B.Tech, Electronics &amp; Telecom at SGGSIE&amp;T Nanded.
+                  </p>
+                  <p className="text-body text-ink-soft leading-body measure">
+                    Outside work: football and anime.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-subheading text-ebony-text leading-subheading font-medium mb-6">
+                    Recognition
+                  </h3>
+                  <ul className="space-y-5 about-achievements">
+                    {awards.map((a) => (
+                      <li key={a} className="text-body text-ink-soft leading-body">
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
-        {/* ═══ CHAPTER 02 ═══ RESEARCH ═══ */}
-        <section id="research" className="section research-section relative bg-paper-deep/40 dark:bg-white/[0.02]">
-          <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
-            <SectionHeading title="Fluent isn't the same as right, so I gave the model a *map.*" />
-            <ResearchProfile />
-          </div>
-        </section>
-
-        {/* ═══ CHAPTER 03 ═══ EXPERIENCE ═══ */}
-        <section id="experience" className="section experience-section relative">
-          <div className="experience-inner max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
+        <section id="experience" className="section experience-section relative bg-paper-deep/40">
+          <Reveal className="experience-inner max-w-[1200px] mx-auto px-5 md:px-16 lg:px-24">
             <SectionHeading
-              title="Then I took it out of the paper and into *real systems.*"
+              label="Experience"
+              intro="Then I took it out of the paper and into *real systems.*"
             />
             <ExperienceTrack entries={experienceEntries} />
-          </div>
+          </Reveal>
         </section>
 
-        {/* ═══ CHAPTER 04 ═══ WRITING & TALKS ═══ */}
-        <section id="writing" className="section relative bg-paper-deep/40 dark:bg-white/[0.02]">
-          <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
+        <section id="research" className="section research-section">
+          <Reveal className="max-w-[1200px] mx-auto px-5 md:px-16 lg:px-24">
             <SectionHeading
-              title="You don't understand it until you can *teach it.*"
+              label="Research"
+              intro="Fluent isn't the same as right, so I gave the model a *map.*"
+            />
+            <ResearchProfile />
+          </Reveal>
+        </section>
+
+        <section id="writing" className="section relative bg-paper-deep/40">
+          <Reveal className="max-w-[1200px] mx-auto px-5 md:px-16 lg:px-24">
+            <SectionHeading
+              label="Writing and talks"
+              intro="You don't understand it until you can *teach it.*"
             />
             <WritingAndTalks />
-          </div>
+          </Reveal>
         </section>
 
-        {/* ═══ CHAPTER 05 ═══ SELECTED WORK ═══ */}
         <ProjectsShowcase />
 
-        {/* ═══ CHAPTER 06 ═══ CONTACT ═══ */}
-        <section id="contact" className="section contact-section bg-paper-deep/40 dark:bg-white/[0.02]">
-          <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24">
+        <section id="contact" className="section contact-section bg-paper-deep/40">
+          <Reveal className="max-w-[1200px] mx-auto px-5 md:px-16 lg:px-24">
             <SectionHeading
-              title="Cold emails *work.*"
+              label="Contact"
+              intro="Cold emails *work.*"
             />
-            <TextReveal
-              as="p"
-              className="contact-intro"
-              text="Right now I'm an inference engineering intern, and on weekends I'm poking at model internals. Write to me about research, open source, or anything in this page you think I got wrong."
-              delay={0.1}
-            />
+            <p className="contact-intro">
+              Currently interested in AI research internships, open-source collaborations, and systems engineering opportunities. Write to me about research, open source, or anything here you think I got wrong.
+            </p>
 
             <div className="mt-14 grid md:grid-cols-12 gap-10 items-start">
-              <RevealOnScroll direction="bottom" className="md:col-span-6">
-                <div className="font-meta !text-[11px] tracking-[0.14em] text-ink-faint mb-3">
-                  Primary channel
-                </div>
+              <div className="md:col-span-6">
+                <div className="text-small text-ink-faint mb-3">Email</div>
                 <button
                   onClick={copyEmail}
-                  className="group inline-flex items-center gap-3 text-[clamp(20px,3vw,30px)] font-degular italic text-ebony-text hover:text-accent transition-colors text-left"
+                  className="group inline-flex items-center gap-3 text-[clamp(20px,3vw,30px)] font-serif text-ebony-text hover:text-accent transition-colors text-left"
                   type="button"
-                  title={copied ? "Copied" : "Copy email address"}
-                  aria-label={copied ? "Email copied" : "Copy email address"}
                 >
                   dhiranpranav72@gmail.com
-                  <span className="w-9 h-9 shrink-0 rounded-full border border-rule flex items-center justify-center group-hover:bg-ebony-text group-hover:text-paper group-hover:border-ebony-text transition-colors">
+                  <span className="w-11 h-11 shrink-0 rounded-full border border-rule flex items-center justify-center group-hover:border-ebony-text transition-colors">
                     {copied ? (
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     ) : (
@@ -255,68 +182,52 @@ export default function HomeClient({ mainRef, introComplete = true }: HomeClient
                     )}
                   </span>
                 </button>
+                <div className="mt-2 text-small text-ink-faint h-5" aria-live="polite">
+                  {copied ? "Copied to clipboard" : "Click to copy"}
+                </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href={resumePath}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-ink !text-paper border border-ink px-5 py-2.5 font-blanco text-[13px] font-medium hover:bg-accent hover:border-accent hover:!text-paper transition-colors no-underline dark:bg-[#e5e7eb] dark:!text-[#1A1A1A] dark:border-[#e5e7eb] dark:hover:bg-accent dark:hover:!text-[#1A1A1A] dark:hover:border-accent"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download resume
+                  <a href={resumePath} target="_blank" rel="noreferrer" className="btn-primary">
+                    Resume (PDF)
                   </a>
-                  <button
-                    onClick={() => setIsSystemPromptOpen(true)}
-                    className="inline-flex items-center gap-2 font-meta !text-[11px] tracking-[0.18em] text-ink-soft hover:text-ebony-text border border-rule rounded-sm px-4 py-2.5 hover:border-ebony-text transition-colors bg-transparent dark:text-[#e5e7eb] dark:border-white/20 dark:hover:bg-[#e5e7eb] dark:hover:text-[#1A1A1A] dark:hover:border-[#e5e7eb]"
-                    type="button"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg>
+                  <button onClick={() => setIsSystemPromptOpen(true)} className="btn-secondary" type="button">
                     View system prompt
                   </button>
+                  <button onClick={() => setIsAgentViewOpen(true)} className="btn-secondary" type="button">
+                    Read as an agent
+                  </button>
                 </div>
-              </RevealOnScroll>
+              </div>
 
-              <RevealOnScroll direction="bottom" className="md:col-span-5 md:col-start-8">
-                <div className="font-meta !text-[11px] tracking-[0.14em] text-ink-faint mb-3">
-                  Elsewhere on the internet
-                </div>
-                <div className="space-y-0">
+              <div className="md:col-span-5 md:col-start-8">
+                <div className="text-small text-ink-faint mb-3">Elsewhere</div>
+                <div>
                   {[
                     { label: "GitHub", handle: "Pranav-d33", href: "https://github.com/Pranav-d33" },
-                    { label: "HuggingFace", handle: "luffy19", href: "https://huggingface.co/luffy19" },
                     { label: "LinkedIn", handle: "prannav-dhiran", href: "https://linkedin.com/in/prannav-dhiran" },
                     { label: "Substack", handle: "ashborn2", href: "https://ashborn2.substack.com" },
                     { label: "X", handle: "@Prannav_ai", href: "https://x.com/Prannav_ai" },
-                  ].map((link, i) => (
-                    <motion.a
+                  ].map((link) => (
+                    <a
                       key={link.label}
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group -mx-3 flex items-center justify-between px-3 py-3 border-b border-rule transition-colors duration-300 !no-underline hover:bg-ink/[0.04] dark:hover:bg-white/[0.05]"
-                      initial={{ opacity: 0, y: 12 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.6 }}
-                      transition={{
-                        ...MOTION.springEditorial,
-                        delay: i * MOTION.staggerStandard,
-                      }}
+                      className="group flex items-center justify-between min-h-11 py-3 border-b border-rule !no-underline"
                     >
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-degular text-[20px] text-ebony-text transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent">{link.label}</span>
-                        <span className="font-meta !text-[11px] text-ink-faint transition-colors duration-300 group-hover:text-ink-soft">{link.handle}</span>
-                      </div>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ink-faint opacity-50 transition-all duration-300 group-hover:opacity-100 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                    </motion.a>
+                      <span className="flex items-baseline gap-4">
+                        <span className="font-serif text-[20px] text-ebony-text group-hover:underline underline-offset-4">{link.label}</span>
+                        <span className="font-mono text-[13px] text-ink-faint">{link.handle}</span>
+                      </span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ink-faint group-hover:text-ebony-text transition-colors" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                    </a>
                   ))}
                 </div>
-              </RevealOnScroll>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 
-      {/* ═══ EPILOGUE ═══ FOOTER ═══ */}
       <InkFooter />
 
       <SystemPromptModal isOpen={isSystemPromptOpen} onClose={() => setIsSystemPromptOpen(false)} />

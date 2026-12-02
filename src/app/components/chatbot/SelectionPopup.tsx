@@ -44,7 +44,7 @@ export function SelectionPopup({ selection, onAsk }: SelectionPopupProps) {
           transition={{ duration: 0.15, ease: "easeOut" }}
           style={{ top, left }}
           onClick={() => onAsk(selection)}
-          className="fixed z-[70] flex h-9 w-[172px] items-center justify-center gap-2 rounded-md border border-ebony-text/15 bg-white font-blanco text-xs font-semibold tracking-[0.04em] text-ebony-text shadow-[0_10px_28px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-colors hover:border-ebony-text/35 dark:border-white/15 dark:bg-[#2b2b2b] dark:text-white dark:shadow-[0_10px_28px_rgba(0,0,0,0.4)] dark:hover:border-white/35"
+          className="fixed z-[70] flex h-9 w-[172px] items-center justify-center gap-2 rounded-md border border-ebony-text/15 bg-white font-sans text-xs font-semibold tracking-[0.04em] text-ebony-text shadow-[0_10px_28px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-colors hover:border-ebony-text/35 dark:border-white/15 dark:bg-[#2b2b2b] dark:text-white dark:shadow-[0_10px_28px_rgba(0,0,0,0.4)] dark:hover:border-white/35"
           aria-label="Ask about selected text"
         >
           <span

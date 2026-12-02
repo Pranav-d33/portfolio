@@ -1,10 +1,8 @@
 "use client";
 
-import { useState, useRef, useLayoutEffect, useEffect, useCallback } from "react";
-import { motion, useInView, useScroll, useTransform, useSpring } from "framer-motion";
+import { useState, useRef, useLayoutEffect, useCallback } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ResumeEntry } from "./ResumeEntry";
-import { MOTION } from "@/lib/motion";
-import { prefersReducedMotion } from "@/lib/scroll";
 
 type ExperienceEntry = {
   title: string;
@@ -18,15 +16,8 @@ interface ExperienceTrackProps {
   entries: ExperienceEntry[];
 }
 
-function ExperienceRow({
-  entry,
-  index,
-}: {
-  entry: ExperienceEntry;
-  index: number;
-}) {
+function ExperienceRow({ entry }: { entry: ExperienceEntry }) {
   const rowRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(rowRef, { once: true, margin: "-18% 0px -18% 0px" });
   const [branchTop, setBranchTop] = useState<number | null>(null);
 
   const measure = useCallback(() => {
@@ -85,13 +76,7 @@ function ExperienceRow({
         />
       </motion.div>
       <div className="experience-track-content">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-          transition={{ duration: MOTION.slow, delay: index * MOTION.staggerStandard, ease: MOTION.easeOutExpo }}
-        >
-          <ResumeEntry {...entry} />
-        </motion.div>
+        <ResumeEntry {...entry} />
       </div>
     </div>
   );
@@ -100,7 +85,6 @@ function ExperienceRow({
 export function ExperienceTrack({ entries }: ExperienceTrackProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
   const [pathD, setPathD] = useState<string | null>(null);
 
   const measure = useCallback(() => {
@@ -154,40 +138,10 @@ export function ExperienceTrack({ entries }: ExperienceTrackProps) {
     };
   }, [measure, entries]);
 
-  useEffect(() => {
-    if (!pathD) return;
-    const path = pathRef.current;
-    if (!path) return;
-    if (prefersReducedMotion()) return;
-
-    const length = path.getTotalLength();
-    path.style.strokeDasharray = `${length}`;
-    path.style.strokeDashoffset = `${length}`;
-
-    let ctx: { revert: () => void } | null = null;
-    // lazy-load GSAP only when spine is in view — no upfront bundle
-    import("gsap").then(({ default: gsap }) =>
-      import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
-        gsap.registerPlugin(ScrollTrigger);
-        ctx = gsap.context(() => {
-          gsap.to(path, {
-            strokeDashoffset: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: trackRef.current,
-              start: "top 75%",
-              end: "bottom 45%",
-              scrub: 0.5,
-            },
-          });
-        }, trackRef);
-      }),
-    );
-
-    return () => {
-      if (ctx) ctx.revert();
-    };
-  }, [pathD]);
+  // The spine draws in as the track scrolls past.
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start 75%", "end 45%"] });
+  const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
     <div ref={trackRef} className="experience-track">
@@ -200,19 +154,15 @@ export function ExperienceTrack({ entries }: ExperienceTrackProps) {
         preserveAspectRatio="none"
       >
         {pathD && (
-          <path
-            ref={pathRef}
+          <motion.path
             className="experience-spine-path"
             d={pathD}
+            style={reduce ? undefined : { pathLength }}
           />
         )}
       </svg>
-      {entries.map((entry, i) => (
-        <ExperienceRow
-          key={entry.title}
-          entry={entry}
-          index={i}
-        />
+      {entries.map((entry) => (
+        <ExperienceRow key={entry.title} entry={entry} />
       ))}
     </div>
   );

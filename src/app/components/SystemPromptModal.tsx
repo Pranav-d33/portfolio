@@ -92,7 +92,7 @@ export function SystemPromptModal({ isOpen, onClose }: SystemPromptModalProps) {
                 <div className="flex-1 min-w-0">
                   <h2 className="text-base sm:text-lg font-medium text-ebony-text dark:text-white flex flex-wrap items-center gap-2 sm:gap-3">
                     <span className="truncate">system_directive.prompt</span>
-                    <span className="px-2 py-1 text-[10px] sm:text-[11px] font-bold tracking-widest uppercase border border-black/20 dark:border-white/20 text-black dark:text-white font-mono bg-black/5 dark:bg-white/10 rounded-md shrink-0">
+                    <span className="px-2 py-1 text-[13px] sm:text-[13px] font-bold tracking-widest border border-black/20 dark:border-white/20 text-black dark:text-white font-mono bg-black/5 dark:bg-white/10 rounded-md shrink-0">
                       read-only
                     </span>
                   </h2>

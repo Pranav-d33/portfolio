@@ -17,10 +17,10 @@ function subscribe(callback: () => void) {
 
 /**
  * Reads the `dark` class off <html> — the pre-paint script in layout.tsx owns
- * the initial value. Dark is the default, so that's the server snapshot too.
+ * the initial value. Light is the default, so that is the server snapshot too.
  */
 export function useTheme() {
-  const isDark = useSyncExternalStore(subscribe, getSnapshot, () => true);
+  const isDark = useSyncExternalStore(subscribe, getSnapshot, () => false);
 
   const toggle = useCallback(() => {
     const next = !document.documentElement.classList.contains("dark");

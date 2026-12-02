@@ -1,34 +1,31 @@
-"use client";
-
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { MOTION } from "@/lib/motion";
-import { TextReveal } from "@/components/TextReveal";
+import { Fragment } from "react";
 
 interface SectionHeadingProps {
-  title: string;
+  /** Kept for screen readers and the outline; not shown. */
+  label: string;
+  /** The line people read. Wrap the phrase to stress in *asterisks*, as in the hero. */
+  intro?: string;
   className?: string;
   id?: string;
-  /** Hide the hairline that draws in under the title. */
-  rule?: boolean;
 }
 
-export function SectionHeading({ title, className = "", id, rule = true }: SectionHeadingProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px 0px" });
+function withEmphasis(text: string) {
+  return text.split(/(\*[^*]+\*)/).map((part, i) =>
+    part.startsWith("*") && part.endsWith("*") ? (
+      <em key={i}>{part.slice(1, -1)}</em>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    )
+  );
+}
 
+export function SectionHeading({ label, intro, className = "", id }: SectionHeadingProps) {
   return (
-    <div ref={ref} id={id} className={`section-header ${className}`}>
-      <TextReveal as="h2" text={title} className="section-title" />
-      {rule && (
-        <motion.span
-          className="section-rule"
-          aria-hidden="true"
-          initial={{ scaleX: 0 }}
-          animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-          transition={{ duration: MOTION.slowest, ease: MOTION.easeOutExpo, delay: 0.15 }}
-        />
-      )}
+    <div id={id} className={`section-header ${className}`}>
+      <h2 className="section-title">
+        <span className="sr-only">{label}: </span>
+        {withEmphasis(intro ?? label)}
+      </h2>
     </div>
   );
 }

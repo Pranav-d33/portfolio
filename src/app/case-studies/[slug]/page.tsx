@@ -57,15 +57,15 @@ export default async function CaseStudyPage({ params }: Props) {
   const heroImage = caseStudyImages[project.slug];
 
   return (
-    <article className="min-h-screen bg-paper text-ink font-blanco selection:bg-accent selection:text-paper">
+    <article className="min-h-screen bg-paper text-ink font-sans selection:bg-accent selection:text-paper">
       {/* Top rule — editorial */}
       <div className="border-b border-rule">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 py-7 flex items-center justify-between">
-          <Link href="/#projects" className="inline-flex items-center gap-2 font-geist-mono text-[11px] tracking-[0.14em] uppercase text-ink-faint hover:text-ink transition-colors no-underline">
+          <Link href="/#projects" className="inline-flex items-center gap-2 font-geist-mono text-[13px] text-ink-faint hover:text-ink transition-colors no-underline">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
             Selected work
           </Link>
-          <span className="font-geist-mono text-[11px] tracking-[0.14em] uppercase text-ink-faint">
+          <span className="font-geist-mono text-[13px] text-ink-faint">
             {String(idx + 1).padStart(2, "0")} / {String(projectCaseStudies.length).padStart(2, "0")} — Case Study
           </span>
         </div>
@@ -73,33 +73,33 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {/* Hero */}
       <header className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 pt-12 md:pt-16 pb-10">
-        <span className="font-geist-mono text-[11px] tracking-[0.16em] uppercase text-ink-faint">Case Study</span>
-        <h1 className="font-degular text-[clamp(2rem,5vw,3.6rem)] leading-[0.95] tracking-[-0.03em] text-ink max-w-[20ch] mt-3 text-balance">
+        <span className="font-geist-mono text-[13px] text-ink-faint">Case Study</span>
+        <h1 className="font-serif text-[clamp(2rem,5vw,3.6rem)] leading-[0.95] tracking-[-0.03em] text-ink max-w-[20ch] mt-3 text-balance">
           {project.title}
         </h1>
-        <p className="font-blanco text-[clamp(1.05rem,1.5vw,1.28rem)] leading-[1.6] text-ink-soft max-w-[42rem] mt-6 text-pretty">
+        <p className="font-sans text-[clamp(1.05rem,1.5vw,1.28rem)] leading-[1.6] text-ink-soft max-w-[42rem] mt-6 text-pretty">
           {project.thesis}
         </p>
 
         {/* Proof — editorial, not yellow box */}
         <div className="mt-8 max-w-[42rem] border border-rule bg-paper-deep/40 py-5 px-6 flex flex-col gap-1">
-          <span className="font-geist-mono text-[11px] tracking-[0.14em] uppercase text-ink-faint">{project.proofTitle}</span>
-          <strong className="font-degular text-[18px] tracking-[-0.01em] text-ink font-medium">{project.proofDesc}</strong>
+          <span className="font-geist-mono text-[13px] text-ink-faint">{project.proofTitle}</span>
+          <strong className="font-serif text-[18px] tracking-[-0.01em] text-ink font-medium">{project.proofDesc}</strong>
         </div>
 
         {/* Meta — 3 cols, consistent with system */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[48rem]">
           <div className="border border-rule rounded-[3px] p-5 bg-transparent">
-            <span className="font-geist-mono text-[11px] tracking-[0.14em] uppercase text-ink-faint block mb-2">Role</span>
-            <strong className="font-degular text-[16px] font-medium text-ink tracking-[-0.01em]">{project.role}</strong>
+            <span className="font-geist-mono text-[13px] text-ink-faint block mb-2">Role</span>
+            <strong className="font-serif text-[16px] font-medium text-ink tracking-[-0.01em]">{project.role}</strong>
           </div>
           <div className="border border-rule rounded-[3px] p-5 bg-transparent">
-            <span className="font-geist-mono text-[11px] tracking-[0.14em] uppercase text-ink-faint block mb-2">Status</span>
-            <strong className="font-degular text-[16px] font-medium text-ink tracking-[-0.01em]">{project.status}</strong>
+            <span className="font-geist-mono text-[13px] text-ink-faint block mb-2">Status</span>
+            <strong className="font-serif text-[16px] font-medium text-ink tracking-[-0.01em]">{project.status}</strong>
           </div>
           <div className="border border-rule rounded-[3px] p-5 bg-transparent">
-            <span className="font-geist-mono text-[11px] tracking-[0.14em] uppercase text-ink-faint block mb-2">Stack</span>
-            <strong className="font-blanco text-[13px] font-medium text-ink leading-[1.4]">{project.stack.join(" · ")}</strong>
+            <span className="font-geist-mono text-[13px] text-ink-faint block mb-2">Stack</span>
+            <strong className="font-sans text-[13px] font-medium text-ink leading-[1.4]">{project.stack.join(" · ")}</strong>
           </div>
         </div>
       </header>
@@ -116,7 +116,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 sizes="(max-width: 900px) 100vw, 900px"
                 className="object-contain"
               />
-              <span className="absolute top-3 left-3 font-geist-mono text-[11px] tracking-[0.14em] uppercase bg-paper/90 border border-rule px-2 py-1 text-ink-faint">Fig. — Overview</span>
+              <span className="absolute top-3 left-3 font-geist-mono text-[13px] bg-paper/90 border border-rule px-2 py-1 text-ink-faint">Fig. — Overview</span>
             </div>
           </div>
         </div>
@@ -126,10 +126,10 @@ export default async function CaseStudyPage({ params }: Props) {
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 pb-20 md:pb-24">
         <div className="md:grid md:grid-cols-[200px_1fr] gap-12 lg:gap-16 items-start">
           <nav className="hidden md:block sticky top-8" aria-label="Sections">
-            <span className="font-geist-mono text-[11px] tracking-[0.16em] uppercase text-ink-faint block mb-4">On this page</span>
+            <span className="font-geist-mono text-[13px] text-ink-faint block mb-4">On this page</span>
             <div className="flex flex-col gap-1 border-l border-rule pl-5">
               {sectionNav.map(([id, label]) => (
-                <a key={id} href={`#${id}`} className="font-blanco text-[14px] text-ink-soft hover:text-ink transition-colors py-1.5 no-underline">
+                <a key={id} href={`#${id}`} className="font-sans text-[14px] text-ink-soft hover:text-ink transition-colors py-1.5 no-underline">
                   {label}
                 </a>
               ))}
@@ -139,7 +139,7 @@ export default async function CaseStudyPage({ params }: Props) {
           {/* Mobile nav */}
           <nav className="md:hidden flex gap-3 overflow-x-auto pb-4 -mx-1 px-1 hide-scrollbar" aria-label="Sections">
             {sectionNav.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="whitespace-nowrap font-geist-mono text-[11px] tracking-[0.12em] uppercase px-3 py-2 border border-rule rounded-full text-ink-soft hover:text-ink hover:border-ink no-underline">
+              <a key={id} href={`#${id}`} className="whitespace-nowrap font-geist-mono text-[13px] px-3 py-2 border border-rule rounded-full text-ink-soft hover:text-ink hover:border-ink no-underline">
                 {label}
               </a>
             ))}
@@ -147,26 +147,26 @@ export default async function CaseStudyPage({ params }: Props) {
 
           <div className="max-w-[720px]">
             <section id="problem" className="py-10 md:py-14 border-t border-rule/70 scroll-mt-8">
-              <h2 className="font-degular text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-6">Problem</h2>
-              <p className="font-blanco text-[17px] leading-[1.65] text-ink-soft max-w-[65ch]">{project.problem}</p>
+              <h2 className="font-serif text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-6">Problem</h2>
+              <p className="font-sans text-[17px] leading-[1.65] text-ink-soft max-w-[65ch]">{project.problem}</p>
             </section>
 
             <section id="architecture" className="py-10 md:py-14 border-t border-rule/70 scroll-mt-8">
-              <h2 className="font-degular text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-8">Architecture</h2>
+              <h2 className="font-serif text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-8">Architecture</h2>
               <div className="border border-rule rounded-[3px] p-4 md:p-6 bg-paper">
                 <ZoomableArchDiagram architecture={project.architecture} />
               </div>
             </section>
 
             <section id="decisions" className="py-10 md:py-14 border-t border-rule/70 scroll-mt-8">
-              <h2 className="font-degular text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-8">Key Decisions</h2>
+              <h2 className="font-serif text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-8">Key Decisions</h2>
               <div className="flex flex-col gap-8">
                 {project.decisions.map((d, i) => (
                   <div key={d.title} className="grid grid-cols-[32px_1fr] gap-4">
-                    <span className="font-geist-mono text-[11px] tracking-[0.14em] text-accent pt-1.5">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-geist-mono text-[13px] text-accent pt-1.5">{String(i + 1).padStart(2, "0")}</span>
                     <div className="border-l border-rule pl-5">
-                      <h3 className="font-degular text-[18px] leading-[1.3] tracking-[-0.01em] text-ink font-medium mb-2">{d.title}</h3>
-                      <p className="font-blanco text-[16px] leading-[1.6] text-ink-soft max-w-[65ch]">{d.detail}</p>
+                      <h3 className="font-serif text-[18px] leading-[1.3] tracking-[-0.01em] text-ink font-medium mb-2">{d.title}</h3>
+                      <p className="font-sans text-[16px] leading-[1.6] text-ink-soft max-w-[65ch]">{d.detail}</p>
                     </div>
                   </div>
                 ))}
@@ -174,11 +174,11 @@ export default async function CaseStudyPage({ params }: Props) {
             </section>
 
             <section id="lessons" className="py-10 md:py-14 border-t border-rule/70 scroll-mt-8">
-              <h2 className="font-degular text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-6">Lessons / Results</h2>
+              <h2 className="font-serif text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-6">Lessons / Results</h2>
               <ul className="flex flex-col gap-4">
                 {project.lessons.map((lesson) => (
-                  <li key={lesson} className="grid grid-cols-[16px_1fr] gap-3 font-blanco text-[16px] leading-[1.6] text-ink-soft">
-                    <span aria-hidden="true" className="text-accent font-geist-mono text-[12px] leading-[1.6]">→</span>
+                  <li key={lesson} className="grid grid-cols-[16px_1fr] gap-3 font-sans text-[16px] leading-[1.6] text-ink-soft">
+                    <span aria-hidden="true" className="text-accent font-geist-mono text-[13px] leading-[1.6]">→</span>
                     <span>{lesson}</span>
                   </li>
                 ))}
@@ -186,20 +186,20 @@ export default async function CaseStudyPage({ params }: Props) {
             </section>
 
             <section id="papers" className="py-10 md:py-14 border-t border-rule/70 scroll-mt-8">
-              <h2 className="font-degular text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-6">Theoretical Foundation</h2>
+              <h2 className="font-serif text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-6">Theoretical Foundation</h2>
               <div className="flex flex-col gap-3">
                 {project.relatedPapers.map((paper) => (
                   <a key={paper.id} href={paper.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-1.5 p-5 border border-rule rounded-[3px] hover:border-ink-soft hover:bg-black/[0.02] dark:hover:bg-white/[0.04] transition-colors no-underline">
-                    <span className="font-geist-mono text-[11px] tracking-[0.12em] uppercase text-ink-faint">arXiv · {paper.href.match(/abs\/(\d+\.\d+)/)?.[1] ?? ""}</span>
-                    <span className="font-degular text-[17px] leading-[1.35] tracking-[-0.01em] text-ink group-hover:text-accent transition-colors">{paper.title}</span>
-                    <span className="font-blanco text-[14px] leading-[1.5] text-ink-faint">{paper.note}</span>
+                    <span className="font-geist-mono text-[13px] text-ink-faint">arXiv · {paper.href.match(/abs\/(\d+\.\d+)/)?.[1] ?? ""}</span>
+                    <span className="font-serif text-[17px] leading-[1.35] tracking-[-0.01em] text-ink group-hover:text-accent transition-colors">{paper.title}</span>
+                    <span className="font-sans text-[14px] leading-[1.5] text-ink-faint">{paper.note}</span>
                   </a>
                 ))}
               </div>
             </section>
 
             <section id="links" className="py-10 md:py-14 border-t border-rule/70 scroll-mt-8">
-              <h2 className="font-degular text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-6">Proof Links</h2>
+              <h2 className="font-serif text-[28px] leading-[1.1] tracking-[-0.02em] text-ink mb-6">Proof Links</h2>
               <div className="flex flex-wrap gap-3">
                 {project.links.map((link) => (
                   <a
@@ -221,8 +221,8 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <footer className="border-t border-rule py-8">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 flex justify-between items-center">
-          <p className="font-geist-mono text-[11px] tracking-[0.12em] uppercase text-ink-faint">© {new Date().getFullYear()} Pranav Dhiran</p>
-          <Link href="/#contact" className="font-geist-mono text-[11px] tracking-[0.12em] uppercase text-ink-faint hover:text-ink transition-colors no-underline">
+          <p className="font-geist-mono text-[13px] text-ink-faint">© {new Date().getFullYear()} Pranav Dhiran</p>
+          <Link href="/#contact" className="font-geist-mono text-[13px] text-ink-faint hover:text-ink transition-colors no-underline">
             Contact
           </Link>
         </div>

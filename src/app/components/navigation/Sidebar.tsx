@@ -7,8 +7,8 @@ import { MOTION } from "@/lib/motion";
 
 const navItems = [
   { id: "about", label: "Background" },
-  { id: "research", label: "Research" },
   { id: "experience", label: "Experience" },
+  { id: "research", label: "Research" },
   { id: "writing", label: "Writing & Talks" },
   { id: "projects", label: "Selected work" },
   { id: "contact", label: "Contact" },
@@ -31,10 +31,10 @@ export function Sidebar({ activeSection }: { activeSection: string }) {
         >
           <img src="/logo-mark.png" alt="" className="site-mark" width={38} height={38} />
           <span className="block">
-            <span className="block font-degular text-[22px] leading-[1.05] tracking-[-0.02em] text-ebony-text">
+            <span className="block font-serif text-[22px] leading-[1.05] tracking-[-0.02em] text-ebony-text">
               Pranav
             </span>
-            <span className="block font-degular italic text-[22px] leading-[1.05] tracking-[-0.02em] text-ink-soft group-hover:text-ebony-text transition-colors duration-200">
+            <span className="block font-serif italic text-[22px] leading-[1.05] tracking-[-0.02em] text-ink-soft group-hover:text-ebony-text transition-colors duration-200">
               Dhiran
             </span>
           </span>
@@ -64,7 +64,7 @@ export function Sidebar({ activeSection }: { activeSection: string }) {
                     aria-hidden="true"
                   />
                   <span
-                    className={`whitespace-nowrap text-[13px] font-blanco tracking-[-0.005em] transition-colors duration-300 ${
+                    className={`whitespace-nowrap text-[13px] font-sans tracking-[-0.005em] transition-colors duration-300 ${
                       active
                         ? "text-ebony-text dark:text-white"
                         : "text-graphite-text group-hover:text-ebony-text dark:text-graphite-text dark:group-hover:text-white"
