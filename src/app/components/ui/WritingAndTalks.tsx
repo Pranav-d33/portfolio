@@ -45,7 +45,6 @@ function TalkFeature({ talk }: { talk: (typeof talks)[number] }) {
         <span className="talk-feature__play" aria-hidden="true">
           <Play className="w-5 h-5" fill="currentColor" strokeWidth={0} />
         </span>
-        {talk.session && <span className="talk-feature__session">{talk.session}</span>}
       </div>
 
       <div className="talk-feature__body">

@@ -48,7 +48,6 @@ function ProjectBlock({
   const fallbackLink = !githubLink ? project.links[0] : undefined;
   const reverse = index % 2 === 1 && index !== 2;
   const featured = index === 2;
-  const indexLabel = String(index + 1).padStart(2, "0");
 
   return (
     <article
@@ -56,9 +55,6 @@ function ProjectBlock({
         className={`project-block ${reverse ? "project-block--reverse" : ""} ${featured ? "project-block--featured" : ""}`}
         onClick={() => router.push(caseStudyPath(project.slug))}
       >
-        {!featured && (
-          <span className="section-label project-block__index">{indexLabel}</span>
-        )}
 
         {project.coverImage && (
           <ProjectMedia
@@ -68,11 +64,6 @@ function ProjectBlock({
         )}
 
         <div className="project-block__body">
-          {featured && (
-            <span className="section-label project-block__index project-block__index--inline">
-              {indexLabel}
-            </span>
-          )}
           <div className="flex items-baseline justify-between gap-4 mb-1">
             <h3 className="resume-entry-title">{project.title}</h3>
             <ArrowUpRight className="w-4 h-4 text-t3 shrink-0 opacity-60" />

@@ -54,6 +54,6 @@ export const dur = { press: 0.12, ui: 0.2, enter: 0.4 } as const;
 export const enter = {
   initial: { opacity: 0, y: 8 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
+  viewport: { once: true, amount: "some", margin: "0px 0px -10% 0px" },
   transition: { duration: dur.enter, ease: ease.out },
 } as const;
