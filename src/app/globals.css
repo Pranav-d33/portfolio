@@ -2291,3 +2291,43 @@ section[id] { scroll-margin-top: 24px; }
   color: var(--color-pop);
   font-variation-settings: "SOFT" 100, "WONK" 1;
 }
+
+/* Selection in the accent */
+::selection { background: var(--color-pop); color: #FFF8F0; }
+
+/* Logo mark rises from its base, once per load */
+@media (prefers-reduced-motion: no-preference) {
+  aside .site-mark {
+    animation: mark-rise 1.4s cubic-bezier(0.77, 0, 0.18, 1) 0.2s both;
+  }
+}
+@keyframes mark-rise {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(6px); }
+  to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+/* 404 */
+.not-found {
+  min-height: 100dvh;
+  padding: 48px clamp(20px, 8vw, 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  background: var(--color-paper);
+}
+.not-found__code { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--color-pop); }
+.not-found__title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.022em;
+  font-variation-settings: "SOFT" 50, "WONK" 1;
+  color: var(--color-ink);
+}
+.not-found__title em { color: var(--color-pop); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.not-found__quote { margin: 0 0 8px; max-width: 36ch; font-size: 19px; line-height: 1.55; color: var(--color-ink-soft); }
