@@ -98,11 +98,11 @@ export function AgentView({ isOpen, onClose }: AgentViewProps) {
                 <div className="min-w-0">
                   <h2 className="flex flex-wrap items-center gap-2 text-base sm:text-lg font-medium text-ebony-text dark:text-white">
                     <span className="font-mono truncate">llms.txt</span>
-                    <span className="rounded-md border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/10 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">
+                    <span className="rounded-md border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/10 px-2 py-1 font-mono text-[13px] font-bold tracking-widest">
                       agent view
                     </span>
                   </h2>
-                  <p className="mt-0.5 font-mono text-[11px] text-ink-faint truncate">
+                  <p className="mt-0.5 font-mono text-[13px] text-ink-faint truncate">
                     what a crawler or coding agent reads instead of the page
                   </p>
                 </div>
@@ -153,7 +153,7 @@ export function AgentView({ isOpen, onClose }: AgentViewProps) {
             </div>
 
             <div data-lenis-prevent className="flex-1 overflow-auto p-4 sm:p-7">
-              <div className="mb-5 font-mono text-[11px] text-ink-faint">
+              <div className="mb-5 font-mono text-[13px] text-ink-faint">
                 <span className="text-accent">$</span> {CURL}
               </div>
 
@@ -186,7 +186,7 @@ export function AgentView({ isOpen, onClose }: AgentViewProps) {
               </pre>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 dark:border-white/10 px-4 sm:px-6 py-3 bg-white/30 dark:bg-black/30 font-mono text-[11px] text-ebony-text/70 dark:text-white/70">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 dark:border-white/10 px-4 sm:px-6 py-3 bg-white/30 dark:bg-black/30 font-mono text-[13px] text-ebony-text/70 dark:text-white/70">
               <div className="flex flex-wrap items-center gap-4">
                 <span className="flex items-center gap-1.5">
                   <Bot className="w-3.5 h-3.5" />

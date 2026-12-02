@@ -24,7 +24,7 @@ function Connector() {
 export function ZoomableArchDiagram({ architecture, title }: ZoomableArchDiagramProps) {
   return (
     <div>
-      <span className="font-geist-mono text-[11px] tracking-[0.14em] uppercase text-ink-faint block mb-5">
+      <span className="font-geist-mono text-[13px] text-ink-faint block mb-5">
         {title || "Architecture"}
       </span>
       <div className="flex flex-col items-stretch">
@@ -37,11 +37,11 @@ export function ZoomableArchDiagram({ architecture, title }: ZoomableArchDiagram
                   key={nodeIdx}
                   className="flex flex-col items-center text-center px-4 py-3.5 rounded-[3px] border border-rule bg-paper-deep/40"
                 >
-                  <span className="font-degular text-[15px] leading-[1.35] tracking-[-0.01em] text-ink">
+                  <span className="font-serif text-[15px] leading-[1.35] tracking-[-0.01em] text-ink">
                     {node.label}
                   </span>
                   {node.sub && (
-                    <span className="font-geist-mono text-[11px] leading-[1.5] text-ink-faint mt-1">
+                    <span className="font-geist-mono text-[13px] leading-[1.5] text-ink-faint mt-1">
                       {node.sub}
                     </span>
                   )}

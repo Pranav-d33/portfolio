@@ -42,3 +42,18 @@ export const fadeUp = {
     transition: SPRING_EDITORIAL,
   },
 } as const;
+
+// One grammar for new work: two curves, three durations.
+export const ease = {
+  out: [0.2, 0, 0, 1],
+  inOut: [0.4, 0, 0.2, 1],
+} as const;
+
+export const dur = { press: 0.12, ui: 0.2, enter: 0.4 } as const;
+
+export const enter = {
+  initial: { opacity: 0, y: 8 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: dur.enter, ease: ease.out },
+} as const;

@@ -19,7 +19,7 @@ import { MOTION } from "@/lib/motion";
    The credential is the series, not the video count.
    ══════════════════════════════════════════════ */
 
-function TalkFeature({ talk, index }: { talk: (typeof talks)[number]; index: number }) {
+function TalkFeature({ talk }: { talk: (typeof talks)[number] }) {
   function handleImgError(e: React.SyntheticEvent<HTMLImageElement>) {
     const img = e.currentTarget;
     if (img.src.includes("maxresdefault")) img.src = img.src.replace("maxresdefault", "hqdefault");
@@ -27,15 +27,11 @@ function TalkFeature({ talk, index }: { talk: (typeof talks)[number]; index: num
   }
 
   return (
-    <motion.a
+    <a
       href={talk.href}
       target="_blank"
       rel="noopener noreferrer"
       className="talk-feature"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ ...MOTION.springEditorial, delay: index * 0.1 }}
     >
       <div className="talk-feature__frame">
         <img
@@ -60,7 +56,7 @@ function TalkFeature({ talk, index }: { talk: (typeof talks)[number]; index: num
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
       </div>
-    </motion.a>
+    </a>
   );
 }
 
@@ -81,7 +77,7 @@ function EssayRow({
   onLeave: () => void;
 }) {
   return (
-    <motion.a
+    <a
       href={essay.href}
       target="_blank"
       rel="noopener noreferrer"
@@ -90,10 +86,6 @@ function EssayRow({
       onMouseLeave={onLeave}
       onFocus={onEnter}
       onBlur={onLeave}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ ...MOTION.springEditorial, delay: Math.min(index * 0.05, 0.3) }}
     >
       <span className="essay-row__index">{String(index + 1).padStart(2, "0")}</span>
       <span className="essay-row__body">
@@ -108,7 +100,7 @@ function EssayRow({
         </span>
       </span>
       <ArrowUpRight className="essay-row__arrow" aria-hidden="true" />
-    </motion.a>
+    </a>
   );
 }
 
@@ -175,8 +167,8 @@ export function WritingAndTalks() {
           </header>
 
           <div className="talk-grid">
-            {talks.map((talk, i) => (
-              <TalkFeature key={talk.id} talk={talk} index={i} />
+            {talks.map((talk) => (
+              <TalkFeature key={talk.id} talk={talk} />
             ))}
           </div>
         </section>

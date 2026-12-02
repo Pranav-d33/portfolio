@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function SystemPromptPage() {
   return (
-    <main className="min-h-screen bg-canvas-porcelain dark:bg-[#111111] text-ebony-text dark:text-white font-degular">
+    <main className="min-h-screen bg-canvas-porcelain dark:bg-[#111111] text-ebony-text dark:text-white font-serif">
       <div className="max-w-[800px] mx-auto px-6 py-16 md:py-24">
         <Link href="/" className="inline-flex items-center gap-1 text-body-sm text-stone-text hover:text-ebony-text transition-colors mb-12">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>

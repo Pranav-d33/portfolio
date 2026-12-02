@@ -102,7 +102,7 @@ export function ChatDrawer({
                 className="rounded-r-lg border-l-2 border-accent bg-foreground/5 px-4 py-4"
               >
                 <div className="mb-2 flex items-center justify-between gap-4">
-                  <p className="text-sm uppercase tracking-[0.16em] text-t3">
+                  <p className="text-sm text-t3">
                     Selected text
                   </p>
                   <button

@@ -1,24 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Inter_Tight, JetBrains_Mono } from "next/font/google";
-import { SmoothScroll } from "@/lib/scroll";
-import { MusicPlayer } from "./components/MusicPlayer";
+import { Fraunces, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  variable: "--font-degular",
+// No weight list: loads the variable font, so the browser can pick the
+// optical-size cut for each size.
+const newsreader = Fraunces({
+  variable: "--font-newsreader",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  axes: ["opsz", "SOFT", "WONK"],
 });
 
 const interTight = Inter_Tight({
-  variable: "--font-blanco",
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-jetbrains",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
@@ -30,10 +30,13 @@ export const metadata: Metadata = {
     template: "%s | Pranav Dhiran",
   },
   description:
-    "I build AI systems that work — from transformer pre-training and RL fine-tuning to shipping multi-agent pipelines and LLM-controlled hardware. ECE + AI.",
+      "Small language models, model architecture, and neuro-symbolic AI. Research and engineering by Pranav Dhiran.",
   keywords: [
     "AI Engineer",
     "Machine Learning",
+    "Small Language Models",
+    "Mechanistic Interpretability",
+    "Neuro-symbolic AI",
     "LLM",
     "Transformer",
     "Multi-Agent Systems",
@@ -65,7 +68,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pranav Dhiran — AI Engineer & Researcher",
     description:
-      "I build AI systems that work — from transformer pre-training and RL fine-tuning to shipping multi-agent pipelines and LLM-controlled hardware.",
+      "Small language models, model architecture, and neuro-symbolic AI. Research and engineering by Pranav Dhiran.",
     url: "/",
     siteName: "Pranav Dhiran",
     type: "website",
@@ -83,7 +86,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Pranav Dhiran — AI Engineer & Researcher",
     description:
-      "I build AI systems that work — from transformer pre-training and RL fine-tuning to shipping multi-agent pipelines and LLM-controlled hardware.",
+      "Small language models, model architecture, and neuro-symbolic AI. Research and engineering by Pranav Dhiran.",
     images: ["/portfolio_image.jpeg"],
     creator: "@Prannav_ai",
   },
@@ -96,11 +99,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  // dark is the default; light is opt-in via the toggle
-  colorScheme: "dark light",
+  colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#1a1a1a" },
-    { media: "(prefers-color-scheme: light)", color: "#1a1a1a" },
+    { media: "(prefers-color-scheme: dark)", color: "#151311" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F1EA" },
   ],
 };
 
@@ -118,7 +120,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var e=localStorage.getItem("theme");if(e!=="light")document.documentElement.classList.add("dark")}catch(t){document.documentElement.classList.add("dark")}})()`
+            __html: `(function(){try{var e=localStorage.getItem("theme");if(e==="dark"||(e!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(t){}})()`
           }}
         />
         <script
@@ -132,9 +134,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <SmoothScroll />
         {children}
-        <MusicPlayer />
       </body>
     </html>
   );

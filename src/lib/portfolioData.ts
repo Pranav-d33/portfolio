@@ -383,7 +383,7 @@ export const experience: ExperienceRole[] = [
     org: "AIISC, University of South Carolina",
     date: "Apr 2026 – Present",
     description:
-      "The bet: a small model with symbolic constraints can do things a large one can't — not in spite of its size, but because of it. I own the pre-training pipeline that tests the bet.",
+      "Testing whether a small model with symbolic constraints can do what a large one can't. I own the pre-training pipeline for that test.",
     details: [
       "Own the pre-training pipeline for a 5-person team building an India-focused agriculture SLM — data collection and cleaning through pre-training and evaluation",
       "Built a 140M-parameter Qwen3-style transformer training/eval pipeline (GQA, RoPE, RMSNorm, SwiGLU, factorized embeddings) over a 6.5 GB / 266K-document corpus, with training-health, domain-validation, and safety evaluation frameworks",
@@ -397,7 +397,7 @@ export const experience: ExperienceRole[] = [
     org: "Hyperledger Cello · Linux Foundation",
     date: "Jun 2026 – Present",
     description:
-      "Fabric has an operations problem: steep learning curve, verbose tooling, too much that shouldn't require an expert. The hard part isn't the LLM — it's knowing which API calls compose into what the operator actually meant.",
+      "Fabric is hard to operate: the learning curve is steep and the tooling is verbose. I'm building a copilot that turns an operator's request into the right sequence of Cello API calls.",
     details: [
       "Building an AI operations copilot for Hyperledger Fabric — natural-language queries to Cello REST APIs through an LLM tool-calling workflow",
       "Implemented the Django/DRF backend and SSE streaming pipeline powering incremental AI responses in the React dashboard",
