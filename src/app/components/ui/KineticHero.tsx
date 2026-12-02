@@ -32,10 +32,17 @@ export function KineticHero() {
     () => false
   );
   const palette = isDark ? HERO_BG.dark : HERO_BG.light;
+  // The server can't know the theme, so wait for the client before starting
+  // WebGL: one canvas in the right colours, not a light one torn down at once.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   return (
     <div className="hero-wrap">
-      {!reduced && (
+      {mounted && !reduced && (
         <div className="hero-bg" aria-hidden="true">
           <Grainient
             key={isDark ? "dark" : "light"}

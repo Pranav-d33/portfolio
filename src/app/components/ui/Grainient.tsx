@@ -245,6 +245,8 @@ export function Grainient({
       } catch {
         // Ignore
       }
+      // Phones cap live WebGL contexts; free this one instead of waiting for GC.
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, [
     effectiveTimeSpeed,
