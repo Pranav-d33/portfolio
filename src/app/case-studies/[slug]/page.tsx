@@ -116,7 +116,6 @@ export default async function CaseStudyPage({ params }: Props) {
                 sizes="(max-width: 900px) 100vw, 900px"
                 className="object-contain"
               />
-              <span className="absolute top-3 left-3 font-geist-mono text-[13px] bg-paper/90 border border-rule px-2 py-1 text-ink-faint">Fig. — Overview</span>
             </div>
           </div>
         </div>
