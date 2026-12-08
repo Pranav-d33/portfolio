@@ -8,8 +8,8 @@ import { resumePath } from "@/lib/portfolioData";
 
 const NOW = [
   { n: "01", t: "Agriculture SLM", d: "AIISC · pre-training" },
-  { n: "02", t: "Neurosymbolic SLMs", d: "Pre-train + RL" },
-  { n: "03", t: "LFX ’26 mentee", d: "Hyperledger Cello" },
+  { n: "02", t: "Cryptography", d: "Applied + protocol design" },
+  { n: "03", t: "Mech interpretability", d: "Probing model internals" },
 ];
 
 // Paper tones per theme, so text contrast holds over the grain.
